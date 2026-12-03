@@ -84,7 +84,7 @@ Lệnh xem lại: `python3 pilot_stats.py`. Các lần chạy thử đều nhỏ
 
 | Prompt | Lượt | PASS | Vấn đề                                                                                                                                                                                                     |
 | ------ | ------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| v1     | 12     | 0    | 8/12 lượt ghi `Answer: 136000`. Model 1.5B bỏ qua định dạng trong system prompt                                                                                                                       |
+| v1     | 12     | 0    | 8/12 lượt thiếu thẻ: 3 lượt ghi kiểu `Answer: 136000`, 5 lượt kết bằng câu văn (`Khách phải trả 248.000đ.`). Model 1.5B bỏ qua định dạng trong system prompt |
 | v2     | 18     | 1    | **Lỗi của mình:** ví dụ `<answer>81000</answer>` trùng đáp án của task L1-0000, nên lượt PASS duy nhất **không tính**. Ngoài ra model chép lại câu nhắc, sinh ra 2–3 thẻ |
 | v3     | 24     | 1    | Mô tả định dạng bằng lời, không có chữ số. 18/24 lượt thiếu thẻ                                                                                                                                |
 | v4     | 24     | 5    | Thêm 1 ví dụ few-shot dùng menu bịa khác hẳn (sinh tố bơ, nước cam, giá không trùng). Không còn lỗi format. **Đây là bản dùng cho dataset**                                       |
@@ -95,7 +95,7 @@ Mình chọn sửa prompt chứ không nới verifier (ví dụ chấp nhận c�
 
 - **Verifier v2 không bắt được lỗi giá sai mà phép tính vẫn đúng.** Ví dụ model lấy nhầm giá size S thay vì M, nhân cộng đúng hết, rồi trùng đáp án nhờ một lỗi khác bù lại. Verifier chỉ kiểm từng đẳng thức, chưa đối chiếu từng dòng với menu.
 - **Bước 5 chỉ kiểm các đẳng thức đọc được.** Câu như "giảm 10% còn 252.900" (không có dấu `=`) thì không được kiểm.
-- **Dataset nhỏ và lệch về L1.** 22 mẫu giữ lại, phần lớn từ L1. L2/L3 gần như toàn sai (16 và 17 trên 20 task sai cả 4 lượt), nên với model 1.5B, verifier gần như không lọc được gì ở hai mức này. Hướng sửa: tăng k, hoặc dùng model 3B/7B cho L2/L3 (chưa chạy).
+- **Dataset nhỏ và lệch về L1.** 22 mẫu giữ lại: 14 từ L1, 4 từ L2, 4 từ L3. L2/L3 gần như toàn sai (16 và 17 trên 20 task sai cả 4 lượt), nên với model 1.5B, verifier gần như không lọc được gì ở hai mức này. Hướng sửa: tăng k, hoặc dùng model 3B/7B cho L2/L3 (chưa chạy).
 - **50% số PASS trùng hệt nhau.** Dù đặt temperature 0.8, lời giải ngắn nên dễ lặp lại. Dataset ít đa dạng.
 - **Ví dụ few-shot ảnh hưởng đến lỗi của model.** 29/48 lượt L1 trượt có nhắc đến topping, dù order L1 không có topping. Nhiều khả năng do ví dụ mẫu có topping. Chưa thử ví dụ không có topping.
 - **Phạm vi hẹp.** Một menu cố định, chỉ 3 luật khuyến mãi, chỉ tiếng Việt, chỉ một model. Chưa huấn luyện thử trên dataset này nên chưa biết nó có giúp model tốt lên không.
@@ -110,7 +110,7 @@ ollama pull qwen2.5:1.5b               # ~1GB
 cd coffee_env
 python3 env.py                          # xem một đề mẫu + đáp án
 python3 exploits.py                     # 16 ca thử lừa verifier
-python3 generate.py --tasks 20 --k 4    # sinh 240 lượt -> data/runs.jsonl (~25 phút trên M1)
+python3 generate.py --tasks 20 --k 4    # sinh 240 lượt -> data/runs.jsonl (~28 phút trên M1)
 python3 build_dataset.py                # chấm lại, lọc, xuất kept/rejected/pairs/stats
 python3 pilot_stats.py                  # số liệu các lần chạy thử
 ```
