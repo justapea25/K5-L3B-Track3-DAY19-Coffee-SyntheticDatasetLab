@@ -1,0 +1,47 @@
+{
+  "model": [
+    "qwen2.5:1.5b"
+  ],
+  "generated": 240,
+  "pass": 44,
+  "fail": 196,
+  "pass_if_verifier_v1": 46,
+  "kept_after_dedup": 22,
+  "duplicates_dropped": 22,
+  "api_errors": 0,
+  "dpo_pairs": 28,
+  "fail_reasons": {
+    "wrong_total": 190,
+    "no_answer_tag": 4,
+    "inconsistent_work": 2
+  },
+  "per_level": {
+    "L1": {
+      "runs": 80,
+      "pass": 32,
+      "pass_rate": 0.4,
+      "tasks": 20,
+      "tasks_all_pass": 1,
+      "tasks_all_fail": 5,
+      "tasks_mixed": 14
+    },
+    "L2": {
+      "runs": 80,
+      "pass": 8,
+      "pass_rate": 0.1,
+      "tasks": 20,
+      "tasks_all_pass": 1,
+      "tasks_all_fail": 16,
+      "tasks_mixed": 3
+    },
+    "L3": {
+      "runs": 80,
+      "pass": 4,
+      "pass_rate": 0.05,
+      "tasks": 20,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 17,
+      "tasks_mixed": 3
+    }
+  }
+}
